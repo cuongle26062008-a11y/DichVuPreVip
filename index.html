@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dịch Vụ Premium – Cường Tâm</title>
+
+<style>
+:root{
+  --bg:#0d0d0d;
+  --card:#161616;
+  --text:#fff;
+  --main:#00ffa2;
+}
+.light{
+  --bg:#f5f5f5;
+  --card:#ffffff;
+  --text:#000;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  padding:15px;
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
+}
+.toggle{
+  position:fixed;
+  top:15px;
+  right:15px;
+  cursor:pointer;
+  font-size:22px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:15px;
+  padding:15px;
+}
+.app{
+  background:var(--card);
+  border-radius:18px;
+  padding:20px;
+  text-align:center;
+  cursor:pointer;
+  transition:.3s;
+}
+.app:hover{transform:scale(1.05)}
+.app img{
+  width:60px;
+  margin-bottom:10px;
+}
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.modal.active{display:flex}
+.box{
+  background:var(--card);
+  padding:20px;
+  border-radius:20px;
+  max-width:400px;
+  width:90%;
+  animation:zoom .3s;
+}
+@keyframes zoom{from{transform:scale(.8)}to{transform:scale(1)}}
+.price{
+  background:#111;
+  padding:12px;
+  margin:10px 0;
+  border-radius:12px;
+}
+.btn{
+  display:block;
+  margin:10px 0;
+  padding:12px;
+  background:var(--main);
+  color:#000;
+  text-align:center;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.close{color:#aaa;text-align:center;margin-top:10px}
+.zalo-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#0068ff;
+  color:#fff;
+  padding:14px 18px;
+  border-radius:50px;
+  font-weight:bold;
+}
+footer{
+  padding:20px;
+  text-align:center;
+  font-size:14px;
+  opacity:.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔥 DỊCH VỤ PREMIUM – CƯỜNG TÂM 🔥</header>
+<div class="toggle" onclick="toggleMode()">🌓</div>
+
+<div class="grid">
+  <div class="app" onclick="openBox('netflix')">
+    <img src="https://img.icons8.com/color/96/netflix.png">
+    Netflix
+  </div>
+  <div class="app" onclick="openBox('spotify')">
+    <img src="https://img.icons8.com/color/96/spotify.png">
+    Spotify
+  </div>
+  <div class="app" onclick="openBox('youtube')">
+    <img src="https://img.icons8.com/color/96/youtube-play.png">
+    YouTube
+  </div>
+  <div class="app" onclick="openBox('locket')">
+    <img src="https://img.icons8.com/color/96/lock.png">
+    Locket
+  </div>
+  <div class="app" onclick="openBox('canva')">
+    <img src="https://img.icons8.com/color/96/canva.png">
+    Canva
+  </div>
+</div>
+
+<!-- NETFLIX -->
+<div class="modal" id="netflix">
+  <div class="box">
+    <h3>🎬 Netflix Premium</h3>
+    <div class="price">Chung: 40K / tháng<br><small>Đông – đợi 5–10p</small></div>
+    <div class="price">Riêng (PIN): 60K / tháng</div>
+    <div class="price">3 tháng: Chung 110K | Riêng 170K</div>
+    <div class="price">6 tháng: Riêng 345K</div>
+    <a class="btn" onclick="openBox('pay')">💳 Thanh toán</a>
+    <div class="close" onclick="closeAll()">← Quay lại</div>
+  </div>
+</div>
+
+<!-- SPOTIFY -->
+<div class="modal" id="spotify">
+  <div class="box">
+    <h3>🎧 Spotify Premium</h3>
+    <div class="price">70K / 3 tháng</div>
+    <div class="close" onclick="closeAll()">← Quay lại</div>
+  </div>
+</div>
+
+<!-- YOUTUBE -->
+<div class="modal" id="youtube">
+  <div class="box">
+    <h3>▶️ YouTube Premium</h3>
+    <div class="price">Cá nhân: 25K / tháng</div>
+    <div class="price">Family: 55K / tháng (4 người)</div>
+    <div class="close" onclick="closeAll()">← Quay lại</div>
+  </div>
+</div>
+
+<!-- LOCKET -->
+<div class="modal" id="locket">
+  <div class="box">
+    <h3>💛 Locket Gold</h3>
+    <div class="price">25K – quay 5s, đổi icon & nền</div>
+    <div class="close" onclick="closeAll()">← Quay lại</div>
+  </div>
+</div>
+
+<!-- CANVA -->
+<div class="modal" id="canva">
+  <div class="box">
+    <h3>🎨 Canva / Capcut / PicsArt</h3>
+    <div class="price">Inbox báo giá</div>
+    <div class="close" onclick="closeAll()">← Quay lại</div>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div class="modal" id="pay">
+  <div class="box">
+    <h3>💳 Thanh toán QR</h3>
+    <img src="YOUR_QR_IMAGE_URL_HERE" style="width:100%;border-radius:12px">
+    <p>LE CHI CUONG – 77026062008</p>
+    <div class="close" onclick="closeAll()">← Quay lại</div>
+  </div>
+</div>
+
+<a class="zalo-float" href="https://zalo.me/0372858433">💬 Zalo</a>
+
+<footer>
+📞 Zalo: 0372858433 – 0363239464<br>
+👥 Nhóm Zalo: https://zalo.me/g/cfittw900<br>
+📈 Buff MXH giá rẻ – ChatGPT / Gemini: Inbox
+</footer>
+
+<script>
+function openBox(id){
+  closeAll();
+  document.getElementById(id).classList.add('active');
+}
+function closeAll(){
+  document.querySelectorAll('.modal').forEach(m=>m.classList.remove('active'));
+}
+function toggleMode(){
+  document.body.classList.toggle('light');
+}
+</script>
+
+</body>
+</html>
